@@ -1,9 +1,3 @@
--- =====================================================================
--- TRIGGERS
---  inventory   : keep low_stock_flag correct, raise / resolve alerts
---  order_items : validate stock, decrement stock, log movement, add to total
---  orders      : forbid re-opening cancelled orders, restock on cancellation
--- =====================================================================
 DELIMITER $$
 
 -- ---------------------------- inventory ------------------------------

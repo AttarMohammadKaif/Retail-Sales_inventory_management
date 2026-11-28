@@ -1,12 +1,3 @@
--- =====================================================================
--- ANALYTICAL REPORTS  (joins, subqueries, window functions, CTEs)
--- Format: "-- name:" starts a report, "-- title:" is its heading.
--- Parsed by app/reports.py - can also be run directly in MySQL Workbench.
--- Revenue reports only count COMPLETED orders.
--- =====================================================================
-
--- name: order_details
--- title: [JOIN] Latest order lines with customer and product (4-table join)
 SELECT o.order_id, DATE(o.order_date) AS order_date,
        CONCAT(c.first_name, ' ', c.last_name) AS customer,
        p.name AS product, oi.quantity, oi.unit_price,

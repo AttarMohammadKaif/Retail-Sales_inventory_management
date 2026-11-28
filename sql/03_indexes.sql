@@ -1,8 +1,3 @@
--- =====================================================================
--- INDEXES  (PK / UNIQUE / FK indexes already exist; these are for queries)
--- Verify with:  EXPLAIN <query>;   or   python main.py benchmark
--- =====================================================================
-
 -- Orders by customer + date range (customer history); also serves FK on customer_id
 CREATE INDEX idx_orders_customer_date ON orders (customer_id, order_date);
 -- Date-range reporting (monthly revenue, last-90-days velocity)

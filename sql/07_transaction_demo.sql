@@ -1,7 +1,3 @@
--- =====================================================================
--- TRANSACTION DEMO  (run in MySQL Workbench / mysql CLI, line by line)
--- =====================================================================
-
 -- 1) Successful multi-item order: all-or-nothing
 START TRANSACTION;
 INSERT INTO orders (customer_id, status) VALUES (1, 'PENDING');

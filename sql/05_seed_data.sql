@@ -1,7 +1,3 @@
--- =====================================================================
--- SEED DATA  (inventory + orders go through the triggers, so stock levels,
--- totals, movements and low-stock alerts are all derived, not hand-typed)
--- =====================================================================
 INSERT INTO suppliers (name, contact_email, phone, city) VALUES
  ('TechNova Distributors', 'sales@technova.example.com',  '+91-20-5550-0101', 'Pune'),
  ('FreshMart Wholesale',   'orders@freshmart.example.com','+91-22-5550-0102', 'Mumbai'),
