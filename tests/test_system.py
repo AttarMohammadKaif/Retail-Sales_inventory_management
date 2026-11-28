@@ -1,7 +1,3 @@
-"""
-Integration tests - they need a running MySQL 8 server (see .env / env vars).
-A throw-away database `retail_test` is created and dropped automatically.
-"""
 import os
 from decimal import Decimal
 
@@ -39,10 +35,8 @@ def stock(pid):
 
 def test_seed_loaded_and_stock_derived_from_orders():
     assert q("SELECT COUNT(*) n FROM products")[0]["n"] == 13
-    # product 3: 25 initial - (4+5+6+4) sold = 6, below reorder level 8
     assert stock(3) == 6
     assert q("SELECT low_stock_flag f FROM inventory WHERE product_id=3")[0]["f"] == 1
-    # order 16 was cancelled -> its stock came back (product 4: 120 - 3 - 4 = 113)
     assert stock(4) == 113
 
 
@@ -59,9 +53,9 @@ def test_insufficient_stock_rolls_back_whole_order():
     orders_before = q("SELECT COUNT(*) n FROM orders")[0]["n"]
     stock1 = stock(1)
     with pytest.raises(services.InsufficientStockError):
-        services.place_order(1, [(1, 1), (13, 9999)])      # 2nd line cannot be filled
+        services.place_order(1, [(1, 1), (13, 9999)])      
     assert q("SELECT COUNT(*) n FROM orders")[0]["n"] == orders_before
-    assert stock(1) == stock1                              # first line rolled back too
+    assert stock(1) == stock1                              
 
 
 def test_low_stock_flag_alert_and_resolution():
